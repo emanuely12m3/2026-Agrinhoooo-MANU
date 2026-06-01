@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultura Sustentável</title>
+
+    <style>
+        /* RESET */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:#f4f7f4;
+            color:#333;
+            line-height:1.7;
+        }
+
+        /* MENU */
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            background:#1b5e20;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            z-index:1000;
+            box-shadow:0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav h2{
+            color:white;
+            font-size:1.5rem;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#a5d6a7;
+        }
+
+        /* HEADER */
+        header{
+            height:100vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80')
+            no-repeat center center/cover;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
+
+        header h1{
+            font-size:4rem;
+            margin-bottom:20px;
+            animation:fadeDown 1s ease;
+        }
+
+        header p{
+            max-width:700px;
+            font-size:1.3rem;
+            margin-bottom:30px;
+            animation:fadeUp 1.2s ease;
+        }
+
+        .btn{
+            background:#4caf50;
+            color:white;
+            padding:15px 30px;
+            border:none;
+            border-radius:30px;
+            font-size:1rem;
+            cursor:pointer;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#2e7d32;
+            transform:scale(1.05);
+        }
+
+        /* CONTAINER */
+        .container{
+            max-width:1200px;
+            margin:auto;
+            padding:100px 20px 40px;
+        }
+
+        section{
+            background:white;
+            margin-bottom:40px;
+            padding:40px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        section h2{
+            color:#2e7d32;
+            margin-bottom:20px;
+            border-left:6px solid #4caf50;
+            padding-left:12px;
+        }
+
+        /* CARDS */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+            gap:20px;
+            margin-top:30px;
+        }
+
+        .card{
+            background:#e8f5e9;
+            padding:25px;
+            border-radius:10px;
+            transition:0.3s;
+            border-bottom:5px solid #4caf50;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3{
+            color:#1b5e20;
+            margin-bottom:10px;
+        }
+
+        /* BENEFÍCIOS */
+        .beneficios{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+            margin-top:20px;
+        }
+
+        .beneficio{
+            flex:1 1 300px;
+            background:#f1f8e9;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        /* TABELA */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table th{
+            background:#2e7d32;
+            color:white;
+            padding:15px;
+        }
+
+        table td{
+            padding:15px;
+            border-bottom:1px solid #ccc;
+        }
+
+        table tr:hover{
+            background:#f1f8e9;
+        }
+
+        /* GALERIA */
+        .galeria{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+            gap:20px;
+            margin-top:30px;
+        }
+
+        .galeria img{
+            width:100%;
+            border-radius:10px;
+            height:220px;
+            object-fit:cover;
+            transition:0.3s;
+        }
+
+        .galeria img:hover{
+            transform:scale(1.03);
+        }
+
+        /* FORMULÁRIO */
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+            margin-top:20px;
+        }
+
+        input, textarea{
+            padding:15px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:1rem;
+        }
+
+        textarea{
+            resize:none;
+            height:150px;
+        }
+
+        button{
+            background:#2e7d32;
+            color:white;
+            padding:15px;
+            border:none;
+            border-radius:8px;
+            font-size:1rem;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1b5e20;
+        }
+
+        /* FOOTER */
+        footer{
+            background:#1b5e20;
+            color:white;
+            text-align:center;
+            padding:30px;
+            margin-top:40px;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeDown{
+            from{
+                opacity:0;
+                transform:translateY(-30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* RESPONSIVO */
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                gap:10px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            header h1{
+                font-size:2.5rem;
+            }
+
+            header p{
+                font-size:1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- MENU -->
+    <nav>
+        <h2>🌱 EcoAgro</h2>
+
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#pilares">Pilares</a></li>
+            <li><a href="#praticas">Práticas</a></li>
+            <li><a href="#beneficios">Benefícios</a></li>
+            <li><a href="#dados">Dados</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Agricultura Sustentável</h1>
+
+        <p>
+            Produzir alimentos preservando o meio ambiente,
+            garantindo qualidade de vida e protegendo os recursos naturais
+            para as futuras gerações.
+        </p>
+
+        <a href="#sobre" class="btn">Saiba Mais</a>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <div class="container">
+
+        <!-- SOBRE -->
+        <section id="sobre">
+            <h2>🌿 O que é Agricultura Sustentável?</h2>
+
+            <p>
+                A agricultura sustentável é um modelo de produção que busca
+                equilibrar crescimento econômico, preservação ambiental e
+                responsabilidade social. Seu principal objetivo é produzir
+                alimentos de maneira eficiente sem comprometer os recursos
+                naturais das próximas gerações.
+            </p>
+
+            <br>
+
+            <p>
+                Esse modelo reduz impactos ambientais, combate o desperdício
+                de água, preserva o solo e incentiva o uso consciente de
+                tecnologias agrícolas.
+            </p>
+        </section>
+
+        <!-- PILARES -->
+        <section id="pilares">
+            <h2>🌎 Os 3 Pilares da Sustentabilidade</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>🌱 Ambiental</h3>
+                    <p>
+                        Preservação do solo, da água, das florestas
+                        e da biodiversidade local.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>💰 Econômico</h3>
+                    <p>
+                        Produção eficiente, lucrativa e estável
+                        para pequenos e grandes produtores.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>👨‍🌾 Social</h3>
+                    <p>
+                        Respeito aos trabalhadores rurais,
+                        inclusão social e fortalecimento das comunidades.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PRÁTICAS -->
+        <section id="praticas">
+            <h2>🚜 Práticas Sustentáveis no Campo</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Rotação de Culturas</h3>
+                    <p>
+                        Alternância de culturas para preservar nutrientes
+                        e reduzir pragas.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Adubação Orgânica</h3>
+                    <p>
+                        Uso de compostagem natural em substituição
+                        aos fertilizantes químicos.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Controle Biológico</h3>
+                    <p>
+                        Uso de insetos e organismos naturais
+                        para combater pragas agrícolas.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Irrigação Inteligente</h3>
+                    <p>
+                        Sistemas de gotejamento e reaproveitamento
+                        de água da chuva.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Energia Solar</h3>
+                    <p>
+                        Uso de painéis solares para reduzir custos
+                        e diminuir emissões de carbono.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Agrofloresta</h3>
+                    <p>
+                        Integração entre agricultura e árvores
+                        para recuperação ambiental.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BENEFÍCIOS -->
+        <section id="beneficios">
+            <h2>✅ Benefícios da Agricultura Sustentável</h2>
+
+            <div class="beneficios">
+
+                <div class="beneficio">
+                    <h3>🌍 Proteção Ambiental</h3>
+                    <p>
+                        Redução da poluição do solo e da água.
+                    </p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>🥗 Alimentos Mais Saudáveis</h3>
+                    <p>
+                        Menor uso de agrotóxicos e químicos.
+                    </p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>💧 Economia de Água</h3>
+                    <p>
+                        Técnicas modernas reduzem desperdícios.
+                    </p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>📈 Maior Produtividade</h3>
+                    <p>
+                        Solos saudáveis geram colheitas mais eficientes.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TABELA -->
+        <section id="dados">
+            <h2>📊 Comparação de Métodos Agrícolas</h2>
+
+            <table>
+
+                <tr>
+                    <th>Aspecto</th>
+                    <th>Agricultura Convencional</th>
+                    <th>Agricultura Sustentável</th>
+                </tr>
+
+                <tr>
+                    <td>Uso de Agrotóxicos</td>
+                    <td>Alto</td>
+                    <td>Reduzido</td>
+                </tr>
+
+                <tr>
+                    <td>Impacto Ambiental</td>
+                    <td>Elevado</td>
+                    <td>Baixo</td>
+                </tr>
+
+                <tr>
+                    <td>Consumo de Água</td>
+                    <td>Maior</td>
+                    <td>Controlado</td>
+                </tr>
+
+                <tr>
+                    <td>Preservação do Solo</td>
+                    <td>Baixa</td>
+                    <td>Alta</td>
+                </tr>
+
+            </table>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="galeria">
+            <h2>📸 Galeria Sustentável</h2>
+
+            <div class="galeria">
+
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=80">
+
+                <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=80">
+
+                <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=1000&q=80">
+
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato">
+            <h2>📩 Entre em Contato</h2>
+
+            <p>
+                Quer saber mais sobre agricultura sustentável?
+                Envie sua mensagem.
+            </p>
+
+            <form>
+
+                <input type="text" placeholder="Seu nome">
+
+                <input type="email" placeholder="Seu e-mail">
+
+                <textarea placeholder="Digite sua mensagem"></textarea>
+
+                <button type="submit">Enviar Mensagem</button>
+
+            </form>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 - EcoAgro Sustentável | Desenvolvido para um futuro mais verde 🌱
+        </p>
+    </footer>
+
+</body>
+</html>
